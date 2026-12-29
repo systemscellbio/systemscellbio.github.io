@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- =========================================================
+     From_Molecules_1_Web.svg
+     © Jan N. Hansen, 2026
+     From molecules to cellular systems to tissues.
+     ========================================================= -->
+<svg
+   viewBox="0 0 25 35" preserveAspectRatio="xMidYMid meet" version="1.1"
+   id="svg1"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs id="defs1">
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="0.5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <style type="text/css"><![CDATA[
+      /* 9s loop, three phases of 3s each */
+      .stage { opacity: 0.25; }
+
+      /* Phase 1: molecules (0-33%) */
+      .molDot {
+        fill: #5fcf78;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: molDot 9s ease-in-out infinite;
+      }
+      @keyframes molDot {
+        0%   { transform: scale(0.4); }
+        8%   { transform: scale(1);   }
+        100% { transform: scale(1);   }
+      }
+      
+      .molStage { animation: molHi 9s ease-in-out infinite; }
+      @keyframes molHi {
+        0%   { opacity: 1; }
+        33%  { opacity: 1; }
+        42%  { opacity: 0.25; }
+        95%  { opacity: 0.25; }
+        100% { opacity: 1; }
+      }
+
+      .bond {
+        stroke: #5fcf78;
+        stroke-opacity: 0;
+        animation: bondGlow 9s ease-in-out infinite;
+      }
+      @keyframes bondGlow {
+        0%,12% { stroke-opacity: 0; }
+        18%    { stroke-opacity: 1; }
+        28%    { stroke-opacity: 0.8; }
+        33%    { stroke-opacity: 0; }
+        100%   { stroke-opacity: 0; }
+      }
+
+      /* Phase 2: single cell (33-66%) */
+      .cellStage { animation: cellHi 9s ease-in-out infinite; }
+      @keyframes cellHi { 0%,30%{opacity:0.25} 40%,63%{opacity:1} 70%,100%{opacity:0.25} }
+
+      .cellGlow { fill-opacity:0; animation: cellGlow 9s ease-in-out infinite; }
+      @keyframes cellGlow { 0%,33%{fill-opacity:0} 45%{fill-opacity:0.6} 60%{fill-opacity:0.4} 66%,100%{fill-opacity:0} }
+
+      /* Phase 3: tissue (66-100%) */
+      .tissueStage { animation: tissueHi 9s ease-in-out infinite; }
+      @keyframes tissueHi { 0%,63%{opacity:0.25} 73%,96%{opacity:1} 100%{opacity:0.25} }
+
+      .tissueGlow { fill-opacity:0; animation: tissueGlow 9s ease-in-out infinite; }
+      @keyframes tissueGlow { 0%,66%{fill-opacity:0} 78%{fill-opacity:0.55} 92%{fill-opacity:0.35} 100%{fill-opacity:0} }
+
+      /* connecting arrows pulse between stages */
+      .arr1 { stroke:#5fcf78; stroke-opacity:0; animation: arr1 9s ease-in-out infinite; }
+      @keyframes arr1 { 0%,30%{stroke-opacity:0} 36%{stroke-opacity:1} 44%{stroke-opacity:0} 100%{stroke-opacity:0} }
+      .arr2 { stroke:#5fcf78; stroke-opacity:0; animation: arr2 9s ease-in-out infinite; }
+      @keyframes arr2 { 0%,63%{stroke-opacity:0} 69%{stroke-opacity:1} 77%{stroke-opacity:0} 100%{stroke-opacity:0} }
+    ]]></style>
+  </defs>
+
+  <g id="layer1">
+
+    <!-- ============ STAGE 1: MOLECULES (top) ============ -->
+    <g class="stage molStage">
+      <!-- grouping ring -->
+      <circle cx="12.5" cy="5.5" r="3.2"
+         style="fill:none;stroke:#646464;stroke-width:0.2;stroke-dasharray:0.6,0.5" />
+
+      <!-- molecule dots: appear FIRST (green) -->
+      <circle class="molDot" cx="11.2" cy="4.6" r="0.55" />
+      <circle class="molDot" cx="13.6" cy="4.9" r="0.55" />
+      <circle class="molDot" cx="12.2" cy="6.6" r="0.55" />
+      <circle class="molDot" cx="13.9" cy="6.3" r="0.4"  />
+
+      <!-- interaction bonds: light up AFTER dots -->
+      <path class="bond" d="M 11.2,4.6 L 13.6,4.9 M 13.6,4.9 L 12.2,6.6 M 12.2,6.6 L 11.2,4.6 M 13.6,4.9 L 13.9,6.3"
+         style="fill:none;stroke-width:0.22;stroke-linecap:round" />
+    </g>
+
+    <!-- arrow 1 (molecules -> cell) -->
+    <path class="arr1" d="M 12.5,9.2 v 2.0"
+       style="fill:none;stroke-width:0.25;stroke-linecap:round" />
+    <path d="M 12.5,11.4 l -0.45,-0.8 l 0.9,0 z" style="fill:#646464;stroke:none" />
+
+
+    <!-- ============ STAGE 2: SINGLE CELL + CILIUM (middle) ============ -->
+    <g class="stage cellStage">
+      <!-- glow -->
+      <rect class="cellGlow" x="9" y="12.6" width="7" height="7" rx="2.4"
+         style="fill:#5fcf78;filter:url(#softGlow)" />
+      <!-- cell -->
+      <rect x="9" y="12.6" width="7" height="7" rx="2.4"
+         style="fill:#d6d6d6;stroke:#646464;stroke-width:0.2" />
+      <!-- nucleus -->
+      <circle cx="12.5" cy="16.3" r="1.7" style="fill:#b4b4b4;stroke:#646464;stroke-width:0.2" />
+      <!-- little cilium antenna -->
+      <path d="M 13.6,13.0 c 0.6,-0.9 1.1,-1.8 1.0,-2.6"
+         style="fill:none;stroke:#646464;stroke-width:0.2;stroke-linecap:round" />
+      <circle cx="14.6" cy="10.3" r="0.3" style="fill:#5fcf78" />
+    </g>
+
+    <!-- arrow 2 -->
+    <path class="arr2" d="M 12.5,20.0 v 2.0"
+       style="fill:none;stroke-width:0.25;stroke-linecap:round" />
+    <path d="M 12.5,22.2 l -0.45,-0.8 l 0.9,0 z" style="fill:#646464;stroke:none" />
+
+   <!-- ============ STAGE 3: COLUMNAR EPITHELIUM (bottom) ============ -->
+    <!-- Equal-height cells, varied widths & slanted sides, no gaps.
+         Shifted lower so cilia clear the arrow above.
+         Flat apical edge (top, y=26.1), flat basal lamina (bottom, y=33.3). -->
+    <g class="stage tissueStage">
+      <!-- glow behind the whole epithelium -->
+      <rect class="tissueGlow" x="3.4" y="23.0" width="18.2" height="11.1" rx="1.0"
+         style="fill:#5fcf78;filter:url(#softGlow)" />
+
+      <g style="fill:#d6d6d6;stroke:#646464;stroke-width:0.2;stroke-linejoin:round">
+        <path d="M 3.9,26.1 L 5.9,26.1 L 6.6,33.3 L 3.9,33.3 Z" />
+        <path d="M 5.9,26.1 L 7.4,26.1 L 8.9,33.3 L 6.6,33.3 Z" />
+        <path d="M 7.4,26.1 L 10.3,26.1 L 10.6,33.3 L 8.9,33.3 Z" />
+        <path d="M 10.3,26.1 L 11.6,26.1 L 12.4,33.3 L 10.6,33.3 Z" />
+        <path d="M 11.6,26.1 L 13.6,26.1 L 13.9,33.3 L 12.4,33.3 Z" />
+        <path d="M 13.6,26.1 L 16.2,26.1 L 16.0,33.3 L 13.9,33.3 Z" />
+        <path d="M 16.2,26.1 L 17.6,26.1 L 18.6,33.3 L 16.0,33.3 Z" />
+        <path d="M 17.6,26.1 L 20.3,26.1 L 20.3,33.3 L 18.6,33.3 Z" />
+      </g>
+
+      <!-- nuclei -->
+      <g style="fill:#b4b4b4;stroke:#646464;stroke-width:0.135">
+        <ellipse cx="5.0"  cy="30.8" rx="0.75" ry="0.95" />
+        <ellipse cx="7.3"  cy="30.8" rx="0.72" ry="0.95" />
+        <ellipse cx="9.3"  cy="30.8" rx="0.8"  ry="0.95" />
+        <ellipse cx="11.3" cy="30.8" rx="0.68" ry="0.95" />
+        <ellipse cx="12.9" cy="30.8" rx="0.72" ry="0.95" />
+        <ellipse cx="15.0" cy="30.8" rx="0.8"  ry="0.95" />
+        <ellipse cx="17.3" cy="30.8" rx="0.72" ry="0.95" />
+        <ellipse cx="19.2" cy="30.8" rx="0.75" ry="0.95" />
+      </g>
+
+      <!-- basal lamina -->
+      <path d="M 3.6,33.4 L 20.5,33.4"
+         style="fill:none;stroke:#646464;stroke-width:0.25;stroke-linecap:round" />
+
+      <!-- ===== Cilia (shifted down with cells) ===== -->
+      <!-- cell 2: ciliated WITH green dot -->
+      <path d="M 6.65,26.1 c -0.1,-0.9 0.25,-1.6 0.0,-2.3"
+         style="fill:none;stroke:#646464;stroke-width:0.2;stroke-linecap:round" />
+      <circle cx="6.65" cy="23.6" r="0.33" style="fill:#5fcf78" />
+
+      <!-- cell 4: ciliated, PLAIN -->
+      <path d="M 10.95,26.1 c 0.15,-0.8 -0.1,-1.5 0.15,-2.1"
+         style="fill:none;stroke:#646464;stroke-width:0.2;stroke-linecap:round" />
+
+      <!-- cell 5: ciliated WITH green dot -->
+      <path d="M 12.6,26.1 c -0.05,-1.0 0.3,-1.7 0.05,-2.5"
+         style="fill:none;stroke:#646464;stroke-width:0.2;stroke-linecap:round" />
+      <circle cx="12.65" cy="23.5" r="0.33" style="fill:#5fcf78" />
+
+      <!-- cell 7: ciliated, PLAIN -->
+      <path d="M 16.9,26.1 c 0.1,-0.75 -0.15,-1.4 0.1,-2.0"
+         style="fill:none;stroke:#646464;stroke-width:0.2;stroke-linecap:round" />
+    </g>
+
+  </g>
+</svg>

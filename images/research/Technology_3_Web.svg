@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="83 11 274 284" width="274" height="284" role="img" aria-label="Visualizing Technology Development in the Systems Cell Biology Laboratory (Hansen lab).">
+<!-- =========================================================
+     Technology_3_Web.svg
+     (C) Jan N. Hansen, 2026
+     Visualizing Technology Development in the Systems Cell
+     Biology Laboratory (Hansen lab).
+     ========================================================= -->
+  <defs>
+    <filter id="dot-glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="2.2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <style>
+      .dashed-ring {
+        stroke-dasharray: 18 7 6 7;
+      }
+      .cube-top-pulse   { animation: face-glow 6s ease-in-out infinite 0s; }
+      .cube-right-pulse { animation: face-glow 6s ease-in-out infinite 2s; }
+      .cube-left-pulse  { animation: face-glow 6s ease-in-out infinite 4s; }
+
+      @keyframes face-glow {
+        0%, 60%, 100% { opacity: 0.80; }
+        25%, 35%      { opacity: 1; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .dashed-ring { animation: none; }
+        .cube-top-pulse, .cube-right-pulse, .cube-left-pulse { animation: none; opacity: 0.9; }
+      }
+    </style>
+  </defs>
+
+  <circle class="dashed-ring" cx="220" cy="165" r="124" fill="none" stroke="#6f7780" stroke-width="2.0" stroke-dasharray="18 7 6 7">
+    <animateTransform attributeName="transform" type="rotate" from="0 220 165" to="360 220 165" dur="40s" begin="0s" repeatCount="indefinite" />
+  </circle>
+
+  <g fill="none" stroke="#363c42" stroke-width="2.2" stroke-linecap="round">
+    <path d="M 220,68 L 220,108" />
+    <path d="M 305,213 Q 290,201 272,192" />
+    <path d="M 135,213 Q 150,201 168,192" />
+  </g>
+
+  <g fill="none" stroke="#363c42" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="215,101 220,108 225,101" />
+    <polyline points="279,190 272,192 275,199" />
+    <polyline points="161,190 168,192 165,199" />
+  </g>
+
+  <g id="glass-cube">
+    <g fill="none" stroke="#5c646d" stroke-width="1.4" stroke-dasharray="3.5 3" opacity="0.82">
+      <line x1="220" y1="111" x2="220" y2="167" />
+      <line x1="172" y1="189" x2="220" y2="167" />
+      <line x1="268" y1="189" x2="220" y2="167" />
+    </g>
+
+    <polygon class="cube-left-pulse" points="172,133 220,155 220,211 172,189" fill="#eef1f4" stroke="#2b3036" stroke-width="2.3" stroke-linejoin="round" />
+    <g transform="translate(196,172) skewY(24.6)">
+      <g fill="#e3e6e9" stroke="#2b3036" stroke-width="1.5">
+        <rect x="-15" y="-1" width="10" height="17" rx="1.4" />
+        <rect x="-5" y="-1" width="10" height="17" rx="1.4" />
+        <rect x="5" y="-1" width="10" height="17" rx="1.4" />
+      </g>
+      <g fill="#8c949d">
+        <ellipse cx="-10" cy="11" rx="2" ry="2.8" />
+        <ellipse cx="0" cy="11" rx="2" ry="2.8" />
+        <ellipse cx="10" cy="11" rx="2" ry="2.8" />
+      </g>
+      <line x1="-10" y1="-1" x2="-10" y2="-10" stroke="#2b3036" stroke-width="1.8" stroke-linecap="round" />
+      <circle cx="-10" cy="-11" r="2.3" fill="#46be6e" stroke="#2b3036" stroke-width="0.7" />
+      <line x1="10" y1="-1" x2="10" y2="-9" stroke="#2b3036" stroke-width="1.8" stroke-linecap="round" />
+      <circle cx="10" cy="-10" r="2.3" fill="#46be6e" stroke="#2b3036" stroke-width="0.7" />
+    </g>
+
+    <polygon class="cube-right-pulse" points="220,155 268,133 268,189 220,211" fill="#e5e9ed" stroke="#2b3036" stroke-width="2.3" stroke-linejoin="round" />
+    <g transform="translate(244,172) skewY(-24.6)">
+      <path d="M -15,-10 L -15,12 L 15,12" fill="none" stroke="#2b3036" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+      <polyline points="-12,7 -3,1 5,4 13,-7" fill="none" stroke="#34a85c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      <g fill="#46be6e" stroke="#2b3036" stroke-width="0.8">
+        <circle cx="-12" cy="7" r="2.1" />
+        <circle cx="-3" cy="1" r="2.1" />
+        <circle cx="5" cy="4" r="2.1" />
+        <circle cx="13" cy="-7" r="2.1" />
+      </g>
+    </g>
+
+    <polygon class="cube-top-pulse" points="220,111 268,133 220,155 172,133" fill="#f6f8fa" stroke="#2b3036" stroke-width="2.3" stroke-linejoin="round" />
+    <g stroke="#2b3036" stroke-width="1.7">
+      <line x1="204" y1="133" x2="220" y2="123" />
+      <line x1="220" y1="123" x2="236" y2="133" />
+      <line x1="236" y1="133" x2="220" y2="143" />
+      <line x1="220" y1="143" x2="204" y2="133" />
+      <line x1="204" y1="133" x2="236" y2="133" />
+    </g>
+    <g stroke="#2b3036" stroke-width="1.2">
+      <circle cx="204" cy="133" r="3.3" fill="#6b97c2" />
+      <circle cx="220" cy="123" r="3.6" fill="#46be6e" />
+      <circle cx="236" cy="133" r="3.3" fill="#6b97c2" />
+      <circle cx="220" cy="143" r="3.3" fill="#6b97c2" />
+    </g>
+  </g>
+
+  <circle r="4.0" fill="#5b8bb8" stroke="#2b3036" stroke-width="0.7" filter="url(#dot-glow)">
+    <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1;0;0" keyTimes="0;0.42;0.54;0.94;1" path="M 220,68 L 220,108" />
+  </circle>
+  <circle r="4.0" fill="#46be6e" stroke="#2b3036" stroke-width="0.7" filter="url(#dot-glow)">
+    <animateMotion dur="6s" begin="2s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1;0;0" keyTimes="0;0.42;0.54;0.94;1" path="M 305,213 Q 290,201 272,192" />
+  </circle>
+  <circle r="4.0" fill="#dc8248" stroke="#2b3036" stroke-width="0.7" filter="url(#dot-glow)">
+    <animateMotion dur="6s" begin="4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1;0;0" keyTimes="0;0.42;0.54;0.94;1" path="M 135,213 Q 150,201 168,192" />
+  </circle>
+
+  <g id="badge-cs">
+    <circle cx="220" cy="41" r="24" fill="#d7e6f2" stroke="#2b3036" stroke-width="2.2" />
+    <rect x="207" y="31" width="26" height="20" rx="3" fill="#ffffff" fill-opacity="0.82" stroke="#2b3036" stroke-width="1.9" />
+    <line x1="207" y1="36.5" x2="233" y2="36.5" stroke="#2b3036" stroke-width="1.6" />
+    <polyline points="212,40.5 216,43.5 212,46.5" fill="none" stroke="#2b3036" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="219" y1="46.5" x2="226" y2="46.5" stroke="#2b3036" stroke-width="1.9" stroke-linecap="round" />
+  </g>
+
+  <g id="badge-clin">
+    <circle cx="327" cy="227" r="24" fill="#d4ede0" stroke="#2b3036" stroke-width="2.2" />
+    <g fill="none" stroke="#2b3036" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="316" y1="217" x2="318" y2="217" />
+      <line x1="325" y1="217" x2="327" y2="217" />
+      <path d="M 317,217 L 317,224 C 317,229.5 326,229.5 326,224 L 326,217" />
+      <path d="M 321.5,228 C 321.5,237 334,237 334,230" />
+    </g>
+    <circle cx="334" cy="227" r="3.7" fill="#ffffff" fill-opacity="0.88" stroke="#2b3036" stroke-width="1.9" />
+  </g>
+
+  <g id="badge-pat">
+    <circle cx="113" cy="227" r="24" fill="#f7decb" stroke="#2b3036" stroke-width="2.2" />
+    <circle cx="113" cy="220" r="5" fill="#ffffff" fill-opacity="0.82" stroke="#2b3036" stroke-width="1.9" />
+    <path d="M 103,237 C 103,230 107.5,227.5 113,227.5 C 118.5,227.5 123,230 123,237 Z" fill="#ffffff" fill-opacity="0.82" stroke="#2b3036" stroke-width="1.9" stroke-linejoin="round" />
+  </g>
+</svg>
